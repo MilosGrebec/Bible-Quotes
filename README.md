@@ -1,13 +1,15 @@
-Bible Quotes is a small React Native app made using Expo.
+# Bible Quotes
 
-Currently the only supported languages are Serbian and English, but in the near future I plan to add larger language support.
+A daily Bible verse in English or Serbian, built with React Native and Expo. Both languages use the same verse for the day. The app remembers the selected language and can show the verse as a local notification when opened on a supported device.
 
-Also, the currently supported OS is only Android. Even if it's made in React-Native, I currently don't have an iOS device for testing and debugging, so for now, the only supported OS is Android.
+## Run locally
 
-The first time you open Bible Quotes, it generates a random number, and then based on that random number, the app shuffles the array of quotes, and every day it shows you different quotes from that array.
+Install the project dependencies.
 
-In the "near" future there will be more quotes, more languages, and more OS support, but the UI of the app will not change, so there will be a Serbian version, an English version, etc.
+```sh
+npm ci
+```
 
-Here is how the app looks now:
+To preview in a browser, run `npm run web`. To launch the Android app with an emulator or a connected device, run `npm run android` using a development environment compatible with Expo SDK 52.
 
-<img width="540" height="1200" alt="image" src="https://github.com/user-attachments/assets/d84c7679-fcc2-47eb-b82c-4fda4c334e89" />
+The verse text is bundled with the app and available offline after it is installed.

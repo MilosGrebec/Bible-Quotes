@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/orthodox-cross.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#f5efe3"
     },
     "ios": {
       "supportsTablet": true
@@ -18,7 +18,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/orthodox-cross.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#f5efe3"
       },
       "package": "com.milosgrebec.CrossApp2"
     },
