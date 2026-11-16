@@ -1,4 +1,4 @@
-import { useState,useEffect,useRef } from "react";
+import { useState,useEffect } from "react";
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications'
 import Constants from 'expo-constants'
@@ -12,7 +12,8 @@ export const usePushNotifications = (): PushNotiicationState =>{
     Notifications.setNotificationHandler({
         handleNotification: async()=>({
             shouldPlaySound:false,
-            shouldShowAlert:true,
+            shouldShowBanner:true,
+            shouldShowList:true,
             shouldSetBadge:false,
         }),
     });
@@ -22,8 +23,6 @@ export const usePushNotifications = (): PushNotiicationState =>{
     const[notification,setNotification] = useState<
     Notifications.Notification | undefined
     >();
-    const notificationListener = useRef<Notifications.Subscription>();
-    const responsListener = useRef<Notifications.Subscription>();
     async function registerForPushNotficationsAsync(){
         let token;
          if(Device.isDevice){
@@ -56,18 +55,16 @@ export const usePushNotifications = (): PushNotiicationState =>{
         registerForPushNotficationsAsync().then((token)=>{
             setExpoPushToken(token);
         });
-        notificationListener.current= Notifications.addNotificationReceivedListener((notification)=>{
+        const notificationListener = Notifications.addNotificationReceivedListener((notification)=>{
             setNotification(notification);
         });
-        responsListener.current=
+        const responseListener =
         Notifications.addNotificationResponseReceivedListener((response)=>{
             console.log(response);
         });
         return ()=>{
-            Notifications.removeNotificationSubscription(
-                notificationListener.current!
-            )
-            Notifications.removeNotificationSubscription(responsListener.current!);
+            notificationListener.remove();
+            responseListener.remove();
         }
     },[]);
     return {

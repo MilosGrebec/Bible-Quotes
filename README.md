@@ -4,12 +4,12 @@ A daily Bible verse in English or Serbian, built with React Native and Expo. Bot
 
 ## Run locally
 
-Install the project dependencies.
+Use Node.js 24.3 or later in the Node.js 24 release line and install the project dependencies.
 
 ```sh
 npm ci
 ```
 
-To preview in a browser, run `npm run web`. To launch the Android app with an emulator or a connected device, run `npm run android` using a development environment compatible with Expo SDK 52.
+To preview in a browser, run `npm run web`. To launch the Android app with an emulator or a connected device, run `npm run android` using a development environment compatible with Expo SDK 58.
 
 The verse text is bundled with the app and available offline after it is installed.

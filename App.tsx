@@ -78,7 +78,8 @@ async function showVerseNotification(verse: Verse) {
 
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
-      shouldShowAlert: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
       shouldPlaySound: false,
       shouldSetBadge: false,
     }),
@@ -95,7 +96,7 @@ function DailyVerse() {
   const [language, setLanguage] = useState<Language>("en");
   const [seed, setSeed] = useState<number | null>(null);
   const [date, setDate] = useState(() => new Date());
-  const lastNotifiedDay = useRef<number>();
+  const lastNotifiedDay = useRef<number | undefined>(undefined);
   const [fontsLoaded, fontError] = useFonts({
     "Cardo-Bold": require("./assets/fonts/Cardo-Bold.ttf"),
     "Cardo-Italic": require("./assets/fonts/Cardo-Italic.ttf"),
@@ -181,7 +182,7 @@ function DailyVerse() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={colors.paper} />
+      <StatusBar style="dark" />
       {verse && (fontsLoaded || fontError) && (
         <ScrollView contentContainerStyle={styles.scroll} style={styles.safeArea}>
           <View style={[styles.content, compact && styles.compactContent]}>

@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/orthodox-cross.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/orthodox-cross.png",
       "resizeMode": "contain",
